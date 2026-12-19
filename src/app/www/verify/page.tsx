@@ -7,15 +7,16 @@ import { GradientText } from "@/components/ui/gradient-text";
 
 function VerifyContent() {
   const searchParams = useSearchParams();
-  const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
-  const [message, setMessage] = useState("");
+  const token = searchParams.get("token");
+  const [status, setStatus] = useState<"loading" | "success" | "error">(
+    token ? "loading" : "error",
+  );
+  const [message, setMessage] = useState(
+    token ? "" : "Invalid verification link",
+  );
 
   useEffect(() => {
-    const token = searchParams.get("token");
-
     if (!token) {
-      setStatus("error");
-      setMessage("Invalid verification link");
       return;
     }
 
@@ -47,7 +48,7 @@ function VerifyContent() {
     };
 
     verifyEmail();
-  }, [searchParams]);
+  }, [token]);
 
   return (
     <div className="min-h-screen bg-black text-white flex items-center justify-center px-4">

@@ -8,19 +8,20 @@ import Turnstile from "@/components/Turnstile";
 
 function UnsubscribeContent() {
   const searchParams = useSearchParams();
-  const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
-  const [message, setMessage] = useState("");
+  const email = searchParams.get("email");
+  const [status, setStatus] = useState<"loading" | "success" | "error">(
+    email ? "loading" : "error",
+  );
+  const [message, setMessage] = useState(
+    email ? "" : "Invalid unsubscribe link",
+  );
   const [feedback, setFeedback] = useState("");
   const [showFeedback, setShowFeedback] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [errorAtFeedback, setErrorAtFeedback] = useState<string | null>(null);
 
   useEffect(() => {
-    const email = searchParams.get("email");
-
     if (!email) {
-      setStatus("error");
-      setMessage("Invalid unsubscribe link");
       return;
     }
 
@@ -48,7 +49,7 @@ function UnsubscribeContent() {
     };
 
     unsubscribe();
-  }, [searchParams]);
+  }, [email]);
 
   const handleFeedbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
